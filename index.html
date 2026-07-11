@@ -1,9 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>姊ф閲岀儰鍚?路 鍟嗗鍚庡彴</title>
+<title>梧桐里烤吧 · 商家后台</title>
+
 <style>
 /* ============ Reset ============ */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -375,18 +376,18 @@ table { border-collapse: collapse; }
 <!-- Login Overlay -->
 <div id="loginOverlay" class="login-overlay">
   <div class="login-card">
-    <div class="login-logo">姊ф閲岀儰鍚?/div>
-    <div class="login-subtitle">鍟嗗鍚庡彴绠＄悊绯荤粺</div>
+    <div class="login-logo">梧桐里烤吧</div>
+    <div class="login-subtitle">商家后台管理系统</div>
     <form id="loginForm">
       <div class="form-group">
-        <label>鐢ㄦ埛鍚?/label>
-        <input type="text" id="username" class="form-input" placeholder="璇疯緭鍏ョ敤鎴峰悕" required>
+        <label>用户名</label>
+        <input type="text" id="username" class="form-input" placeholder="请输入用户名" required>
       </div>
       <div class="form-group">
-        <label>瀵嗙爜</label>
-        <input type="password" id="password" class="form-input" placeholder="璇疯緭鍏ュ瘑鐮? required>
+        <label>密码</label>
+        <input type="password" id="password" class="form-input" placeholder="请输入密码" required>
       </div>
-      <button type="submit" class="btn btn-primary btn-block">鐧?褰?/button>
+      <button type="submit" class="btn btn-primary btn-block">登 录</button>
     </form>
     <div id="loginError" class="login-error"></div>
   </div>
@@ -404,7 +405,7 @@ table { border-collapse: collapse; }
 <div id="modalOverlay" class="modal-overlay" style="display:none;">
   <div class="modal" id="modalBox">
     <div class="modal-header">
-      <h3 id="modalTitle">鏍囬</h3>
+      <h3 id="modalTitle">标题</h3>
       <button class="modal-close" onclick="closeModal()">&times;</button>
     </div>
     <div class="modal-body" id="modalBody"></div>
@@ -414,33 +415,35 @@ table { border-collapse: collapse; }
 <!-- Sidebar -->
 <aside id="sidebar" class="sidebar">
   <div class="sidebar-header">
-    <div class="sidebar-logo">馃洅</div>
-    <div class="sidebar-title">姊ф閲岀儰鍚?/div>
-    <div class="sidebar-subtitle">鍟嗗鍚庡彴</div>
+    <div class="sidebar-logo">🛒</div>
+    <div class="sidebar-title">梧桐里烤吧</div>
+    <div class="sidebar-subtitle">商家后台</div>
   </div>
   <nav class="sidebar-nav">
     <a class="menu-item active" data-menu="dashboard">
-      <span class="menu-icon">馃搳</span> 鏁版嵁鐪嬫澘
+      <span class="menu-icon">📊</span> 数据看板
     </a>
     <a class="menu-item" data-menu="goods">
-      <span class="menu-icon">馃崠</span> 鍟嗗搧绠＄悊
+      <span class="menu-icon">🍖</span> 商品管理
     </a>
     <a class="menu-item" data-menu="categories">
-      <span class="menu-icon">馃搨</span> 鍒嗙被绠＄悊
+      <span class="menu-icon">📂</span> 分类管理
     </a>
     <a class="menu-item" data-menu="orders">
-      <span class="menu-icon">馃搵</span> 璁㈠崟绠＄悊
+      <span class="menu-icon">📋</span> 订单管理
     </a>
     <a class="menu-item" data-menu="coupons">
-      <span class="menu-icon">馃帿</span> 浼樻儬鍒哥鐞?    </a>
+      <span class="menu-icon">🎫</span> 优惠券管理
+    </a>
     <a class="menu-item" data-menu="banners">
-      <span class="menu-icon">馃柤锔?/span> 杞挱鍥剧鐞?    </a>
+      <span class="menu-icon">🖼️</span> 轮播图管理
+    </a>
     <a class="menu-item" data-menu="settings">
-      <span class="menu-icon">鈿欙笍</span> 搴楅摵璁剧疆
+      <span class="menu-icon">⚙️</span> 店铺设置
     </a>
   </nav>
   <div class="sidebar-footer">
-    <button id="btnLogout" class="btn btn-outline-light btn-block">閫€鍑虹櫥褰?/button>
+    <button id="btnLogout" class="btn btn-outline-light btn-block">退出登录</button>
   </div>
 </aside>
 
@@ -449,50 +452,50 @@ table { border-collapse: collapse; }
 
   <!-- ============ Dashboard Section ============ -->
   <section id="section-dashboard" class="content-section">
-    <h2 class="page-title">鏁版嵁鐪嬫澘</h2>
+    <h2 class="page-title">数据看板</h2>
     <div class="stats-grid">
       <div class="stat-card stat-card-primary">
-        <div class="stat-card-icon">馃摝</div>
+        <div class="stat-card-icon">📦</div>
         <div class="stat-card-info">
           <div class="stat-card-value" id="statOrderCount">0</div>
-          <div class="stat-card-label">浠婃棩璁㈠崟鏁?/div>
+          <div class="stat-card-label">今日订单数</div>
         </div>
       </div>
       <div class="stat-card stat-card-success">
-        <div class="stat-card-icon">馃挵</div>
+        <div class="stat-card-icon">💰</div>
         <div class="stat-card-info">
-          <div class="stat-card-value" id="statRevenue">楼0.00</div>
-          <div class="stat-card-label">浠婃棩閿€鍞</div>
+          <div class="stat-card-value" id="statRevenue">¥0.00</div>
+          <div class="stat-card-label">今日销售额</div>
         </div>
       </div>
       <div class="stat-card stat-card-info">
-        <div class="stat-card-icon">馃摝</div>
+        <div class="stat-card-icon">📦</div>
         <div class="stat-card-info">
           <div class="stat-card-value" id="statGoodsCount">0</div>
-          <div class="stat-card-label">鍟嗗搧鎬绘暟</div>
+          <div class="stat-card-label">商品总数</div>
         </div>
       </div>
       <div class="stat-card stat-card-warning">
-        <div class="stat-card-icon">馃懃</div>
+        <div class="stat-card-icon">👥</div>
         <div class="stat-card-info">
           <div class="stat-card-value" id="statUserCount">0</div>
-          <div class="stat-card-label">鐢ㄦ埛鎬绘暟</div>
+          <div class="stat-card-label">用户总数</div>
         </div>
       </div>
     </div>
     <div class="dash-row">
       <div class="card dash-chart-card">
-        <div class="card-header">杩?鏃ラ攢鍞秼鍔?/div>
+        <div class="card-header">近7日销售趋势</div>
         <div class="card-body" id="chartContainer">
-          <div class="chart-placeholder">鍔犺浇涓?..</div>
+          <div class="chart-placeholder">加载中...</div>
         </div>
       </div>
       <div class="card dash-rank-card">
-        <div class="card-header">鐑攢鍟嗗搧 TOP 10</div>
+        <div class="card-header">热销商品 TOP 10</div>
         <div class="card-body">
           <table class="table">
             <thead>
-              <tr><th>鎺掑悕</th><th>鍟嗗搧鍚嶇О</th><th>閿€閲?/th></tr>
+              <tr><th>排名</th><th>商品名称</th><th>销量</th></tr>
             </thead>
             <tbody id="hotGoodsTbody"></tbody>
           </table>
@@ -503,36 +506,36 @@ table { border-collapse: collapse; }
 
   <!-- ============ Goods Section ============ -->
   <section id="section-goods" class="content-section" style="display:none;">
-    <h2 class="page-title">鍟嗗搧绠＄悊</h2>
+    <h2 class="page-title">商品管理</h2>
     <div class="card">
       <div class="toolbar">
         <div class="toolbar-left">
-          <input type="text" id="goodsKeyword" class="form-input form-input-inline" placeholder="鎼滅储鍟嗗搧鍚嶇О...">
+          <input type="text" id="goodsKeyword" class="form-input form-input-inline" placeholder="搜索商品名称...">
           <select id="goodsCategoryFilter" class="form-select form-select-inline">
-            <option value="">鍏ㄩ儴鍒嗙被</option>
+            <option value="">全部分类</option>
           </select>
           <select id="goodsStatusFilter" class="form-select form-select-inline">
-            <option value="">鍏ㄩ儴鐘舵€?/option>
-            <option value="1">涓婃灦</option>
-            <option value="0">涓嬫灦</option>
+            <option value="">全部状态</option>
+            <option value="1">上架</option>
+            <option value="0">下架</option>
           </select>
-          <button class="btn btn-default" onclick="loadGoodsList()">鏌ヨ</button>
+          <button class="btn btn-default" onclick="loadGoodsList()">查询</button>
         </div>
         <div class="toolbar-right">
-          <button class="btn btn-primary" onclick="showGoodsForm()">+ 鏂板鍟嗗搧</button>
+          <button class="btn btn-primary" onclick="showGoodsForm()">+ 新增商品</button>
         </div>
       </div>
       <table class="table">
         <thead>
           <tr>
-            <th style="width:80px;">鍥剧墖</th>
-            <th>鍚嶇О</th>
-            <th>鍒嗙被</th>
-            <th>浠锋牸</th>
-            <th>搴撳瓨</th>
-            <th>閿€閲?/th>
-            <th>鐘舵€?/th>
-            <th style="width:200px;">鎿嶄綔</th>
+            <th style="width:80px;">图片</th>
+            <th>名称</th>
+            <th>分类</th>
+            <th>价格</th>
+            <th>库存</th>
+            <th>销量</th>
+            <th>状态</th>
+            <th style="width:200px;">操作</th>
           </tr>
         </thead>
         <tbody id="goodsTbody"></tbody>
@@ -543,17 +546,17 @@ table { border-collapse: collapse; }
 
   <!-- ============ Categories Section ============ -->
   <section id="section-categories" class="content-section" style="display:none;">
-    <h2 class="page-title">鍒嗙被绠＄悊</h2>
+    <h2 class="page-title">分类管理</h2>
     <div class="card">
       <div class="toolbar">
         <div class="toolbar-left"></div>
         <div class="toolbar-right">
-          <button class="btn btn-primary" onclick="showCategoryForm()">+ 鏂板鍒嗙被</button>
+          <button class="btn btn-primary" onclick="showCategoryForm()">+ 新增分类</button>
         </div>
       </div>
       <table class="table">
         <thead>
-          <tr><th>鍚嶇О</th><th>鍥炬爣</th><th>鎺掑簭</th><th>鐘舵€?/th><th>鍟嗗搧鏁伴噺</th><th style="width:200px;">鎿嶄綔</th></tr>
+          <tr><th>名称</th><th>图标</th><th>排序</th><th>状态</th><th>商品数量</th><th style="width:200px;">操作</th></tr>
         </thead>
         <tbody id="categoriesTbody"></tbody>
       </table>
@@ -562,29 +565,29 @@ table { border-collapse: collapse; }
 
   <!-- ============ Orders Section ============ -->
   <section id="section-orders" class="content-section" style="display:none;">
-    <h2 class="page-title">璁㈠崟绠＄悊</h2>
+    <h2 class="page-title">订单管理</h2>
     <div class="card">
       <div class="toolbar">
         <div class="toolbar-left">
           <select id="orderStatusFilter" class="form-select form-select-inline">
-            <option value="">鍏ㄩ儴鐘舵€?/option>
-            <option value="0">寰呬粯娆?/option>
-            <option value="1">宸叉敮浠?寰呭彂璐?/option>
-            <option value="2">閰嶉€佷腑</option>
-            <option value="3">宸插畬鎴?/option>
-            <option value="4">宸插彇娑?/option>
+            <option value="">全部状态</option>
+            <option value="0">待付款</option>
+            <option value="1">已支付/待发货</option>
+            <option value="2">配送中</option>
+            <option value="3">已完成</option>
+            <option value="4">已取消</option>
           </select>
-          <input type="text" id="orderKeyword" class="form-input form-input-inline" placeholder="鎼滅储璁㈠崟鍙?鎵嬫満鍙?..">
-          <button class="btn btn-default" onclick="loadOrders()">鏌ヨ</button>
+          <input type="text" id="orderKeyword" class="form-input form-input-inline" placeholder="搜索订单号/手机号...">
+          <button class="btn btn-default" onclick="loadOrders()">查询</button>
         </div>
         <div class="toolbar-right">
-          <button class="btn btn-default" onclick="exportOrders()">瀵煎嚭璁㈠崟</button>
+          <button class="btn btn-default" onclick="exportOrders()">导出订单</button>
         </div>
       </div>
       <table class="table">
         <thead>
           <tr>
-            <th>璁㈠崟鍙?/th><th>鐢ㄦ埛</th><th>鍟嗗搧鎽樿</th><th>閲戦</th><th>鐘舵€?/th><th>涓嬪崟鏃堕棿</th><th style="width:180px;">鎿嶄綔</th>
+            <th>订单号</th><th>用户</th><th>商品摘要</th><th>金额</th><th>状态</th><th>下单时间</th><th style="width:180px;">操作</th>
           </tr>
         </thead>
         <tbody id="ordersTbody"></tbody>
@@ -595,18 +598,18 @@ table { border-collapse: collapse; }
 
   <!-- ============ Coupons Section ============ -->
   <section id="section-coupons" class="content-section" style="display:none;">
-    <h2 class="page-title">浼樻儬鍒哥鐞?/h2>
+    <h2 class="page-title">优惠券管理</h2>
     <div class="card">
       <div class="toolbar">
         <div class="toolbar-left"></div>
         <div class="toolbar-right">
-          <button class="btn btn-primary" onclick="showCouponForm()">+ 鏂板缓浼樻儬鍒?/button>
+          <button class="btn btn-primary" onclick="showCouponForm()">+ 新建优惠券</button>
         </div>
       </div>
       <table class="table">
         <thead>
           <tr>
-            <th>鍚嶇О</th><th>绫诲瀷</th><th>浼樻儬</th><th>闂ㄦ</th><th>鍙戞斁閲?/th><th>宸查</th><th>宸茬敤</th><th>鏈夋晥鏈?/th><th>鐘舵€?/th><th style="width:180px;">鎿嶄綔</th>
+            <th>名称</th><th>类型</th><th>优惠</th><th>门槛</th><th>发放量</th><th>已领</th><th>已用</th><th>有效期</th><th>状态</th><th style="width:180px;">操作</th>
           </tr>
         </thead>
         <tbody id="couponsTbody"></tbody>
@@ -617,18 +620,18 @@ table { border-collapse: collapse; }
 
   <!-- ============ Banners Section ============ -->
   <section id="section-banners" class="content-section" style="display:none;">
-    <h2 class="page-title">杞挱鍥剧鐞?/h2>
+    <h2 class="page-title">轮播图管理</h2>
     <div class="card">
       <div class="toolbar">
         <div class="toolbar-left"></div>
         <div class="toolbar-right">
-          <button class="btn btn-primary" onclick="showBannerForm()">+ 鏂板杞挱鍥?/button>
+          <button class="btn btn-primary" onclick="showBannerForm()">+ 新增轮播图</button>
         </div>
       </div>
       <table class="table">
         <thead>
           <tr>
-            <th style="width:120px;">鍥剧墖</th><th>鏍囬</th><th>閾炬帴绫诲瀷</th><th>閾炬帴鍊?/th><th>鎺掑簭</th><th>鐘舵€?/th><th style="width:180px;">鎿嶄綔</th>
+            <th style="width:120px;">图片</th><th>标题</th><th>链接类型</th><th>链接值</th><th>排序</th><th>状态</th><th style="width:180px;">操作</th>
           </tr>
         </thead>
         <tbody id="bannersTbody"></tbody>
@@ -638,73 +641,74 @@ table { border-collapse: collapse; }
 
   <!-- ============ Settings Section ============ -->
   <section id="section-settings" class="content-section" style="display:none;">
-    <h2 class="page-title">搴楅摵璁剧疆</h2>
+    <h2 class="page-title">店铺设置</h2>
     <div class="card" style="max-width:700px;">
       <form id="settingsForm">
         <div class="form-group">
-          <label>搴楅摵鍚嶇О</label>
-          <input type="text" id="setName" class="form-input" placeholder="璇疯緭鍏ュ簵閾哄悕绉?>
+          <label>店铺名称</label>
+          <input type="text" id="setName" class="form-input" placeholder="请输入店铺名称">
         </div>
         <div class="form-group">
           <label>Logo URL</label>
-          <input type="text" id="setLogo" class="form-input" placeholder="璇疯緭鍏ogo鍥剧墖URL">
+          <input type="text" id="setLogo" class="form-input" placeholder="请输入Logo图片URL">
         </div>
         <div class="form-group">
-          <label>鑱旂郴鐢佃瘽</label>
-          <input type="text" id="setPhone" class="form-input" placeholder="璇疯緭鍏ヨ仈绯荤數璇?>
+          <label>联系电话</label>
+          <input type="text" id="setPhone" class="form-input" placeholder="请输入联系电话">
         </div>
         <div class="form-group">
-          <label>搴楅摵鍦板潃</label>
-          <input type="text" id="setAddress" class="form-input" placeholder="璇疯緭鍏ュ簵閾哄湴鍧€">
+          <label>店铺地址</label>
+          <input type="text" id="setAddress" class="form-input" placeholder="请输入店铺地址">
         </div>
         <div class="form-row">
           <div class="form-group form-group-half">
-            <label>钀ヤ笟寮€濮嬫椂闂?/label>
+            <label>营业开始时间</label>
             <input type="time" id="setOpenTime" class="form-input">
           </div>
           <div class="form-group form-group-half">
-            <label>钀ヤ笟缁撴潫鏃堕棿</label>
+            <label>营业结束时间</label>
             <input type="time" id="setCloseTime" class="form-input">
           </div>
         </div>
         <div class="form-row">
           <div class="form-group form-group-half">
-            <label>璧烽€佷环 (鍏?</label>
+            <label>起送价 (元)</label>
             <input type="number" id="setMinPrice" class="form-input" step="0.01" min="0">
           </div>
           <div class="form-group form-group-half">
-            <label>閰嶉€佽垂 (鍏?</label>
+            <label>配送费 (元)</label>
             <input type="number" id="setDeliveryFee" class="form-input" step="0.01" min="0">
           </div>
         </div>
         <div class="form-row">
           <div class="form-group form-group-half">
-            <label>鍖呰璐?(鍏?</label>
+            <label>包装费 (元)</label>
             <input type="number" id="setPackingFee" class="form-input" step="0.01" min="0">
           </div>
           <div class="form-group form-group-half">
-            <label>閰嶉€佽寖鍥?(绫?</label>
+            <label>配送范围 (米)</label>
             <input type="number" id="setDeliveryRange" class="form-input" min="0">
           </div>
         </div>
-        <button type="submit" class="btn btn-primary">淇濆瓨璁剧疆</button>
+        <button type="submit" class="btn btn-primary">保存设置</button>
       </form>
     </div>
   </section>
 
 </main>
 
+
 <script>
 // ============================================
-// 姊ф閲岀儰鍚?路 鍟嗗鍚庡彴 (绂荤嚎鐗堟湰)
-// 鏁版嵁瀛樺偍鍦ㄦ祻瑙堝櫒 localStorage锛屾墦寮€鍗崇敤
+// 梧桐里烤吧 · 商家后台 (离线版本)
+// 数据存储在浏览器 localStorage，打开即用
 // ============================================
 
 var token = localStorage.getItem('adminToken') || '';
 var currentPage = {};
 var pageSize = 10;
 
-// ==================== 鏈湴鏁版嵁搴?====================
+// ==================== 本地数据库 ====================
 function db() {
   var tables = ['categories','goods','orders','coupons','banners','settings'];
   tables.forEach(function(t) {
@@ -728,35 +732,35 @@ function genId() {
 
 function getDefaultData(table) {
   if (table === 'categories') return [
-    { _id:'cat1', name:'鎷涚墝鐑や覆', icon:'馃崠', sort:1, status:1 },
-    { _id:'cat2', name:'娴烽矞鐑х儰', icon:'馃', sort:2, status:1 },
-    { _id:'cat3', name:'钄彍鐑ゅ搧', icon:'馃ガ', sort:3, status:1 },
-    { _id:'cat4', name:'鍑夎彍灏忛', icon:'馃', sort:4, status:1 },
-    { _id:'cat5', name:'閰掓按楗枡', icon:'馃嵑', sort:5, status:1 },
-    { _id:'cat6', name:'涓婚闈㈢偣', icon:'馃崪', sort:6, status:1 }
+    { _id:'cat1', name:'招牌烤串', icon:'🍖', sort:1, status:1 },
+    { _id:'cat2', name:'海鲜烧烤', icon:'🦐', sort:2, status:1 },
+    { _id:'cat3', name:'蔬菜烤品', icon:'🥬', sort:3, status:1 },
+    { _id:'cat4', name:'凉菜小食', icon:'🥒', sort:4, status:1 },
+    { _id:'cat5', name:'酒水饮料', icon:'🍺', sort:5, status:1 },
+    { _id:'cat6', name:'主食面点', icon:'🍜', sort:6, status:1 }
   ];
   if (table === 'goods') return [
-    { _id:'g1', categoryId:'cat1', name:'鎷涚墝缇婅倝涓?, description:'绮鹃€夊唴钂欏彜缇婅吙鑲夛紝绉樺埗鑵屾枡鑵屽埗12灏忔椂', price:3, originalPrice:5, stock:500, sales:1680, isHot:1, isNew:0, isRecommend:1, status:1, image:'https://fakeimg.pl/400x400/d4232a/fff?text=缇婅倝涓?, images:['https://fakeimg.pl/400x400/d4232a/fff?text=缇婅倝涓?] },
-    { _id:'g2', categoryId:'cat1', name:'绉樺埗鐗涜倝涓?, description:'婢虫床杩涘彛鐗涜倝锛岄矞瀚╁姹?, price:4, originalPrice:6, stock:400, sales:1420, isHot:1, isNew:0, isRecommend:1, status:1, image:'https://fakeimg.pl/400x400/e0484e/fff?text=鐗涜倝涓?, images:['https://fakeimg.pl/400x400/e0484e/fff?text=鐗涜倝涓?] },
-    { _id:'g3', categoryId:'cat1', name:'铚滄眮鐑ら浮缈?, description:'濂ュ皵鑹鍛筹紝澶栫劍閲屽', price:8, originalPrice:12, stock:300, sales:980, isHot:1, isNew:0, isRecommend:1, status:1, image:'https://fakeimg.pl/400x400/f5a623/fff?text=楦＄繀', images:['https://fakeimg.pl/400x400/f5a623/fff?text=楦＄繀'] },
-    { _id:'g4', categoryId:'cat1', name:'鐑や簲鑺辫倝', description:'鑲ョ槮鐩搁棿锛屾补鑴傞棣?, price:6, originalPrice:8, stock:350, sales:1250, isHot:1, isNew:0, isRecommend:1, status:1, image:'https://fakeimg.pl/400x400/d4232a/fff?text=浜旇姳鑲?, images:['https://fakeimg.pl/400x400/d4232a/fff?text=浜旇姳鑲?] },
-    { _id:'g5', categoryId:'cat2', name:'钂滆搲鐑ょ敓铓?, description:'鏂伴矞鐢熻殱閰嶇鍒惰挏钃夐叡', price:15, originalPrice:20, stock:200, sales:2100, isHot:1, isNew:0, isRecommend:1, status:1, image:'https://fakeimg.pl/400x400/1989fa/fff?text=鐢熻殱', images:['https://fakeimg.pl/400x400/1989fa/fff?text=鐢熻殱'] },
-    { _id:'g6', categoryId:'cat2', name:'鐑ゅぇ铏?, description:'娓ゆ捣婀惧铏撅紝涓ぇ鑲夊脊', price:12, originalPrice:16, stock:180, sales:890, isHot:0, isNew:0, isRecommend:1, status:1, image:'https://fakeimg.pl/400x400/e86c71/fff?text=澶ц櫨', images:['https://fakeimg.pl/400x400/e86c71/fff?text=澶ц櫨'] },
-    { _id:'g7', categoryId:'cat2', name:'鐑ら笨楸?, description:'鏁村彧澶ч笨楸硷紝閰遍娴撻儊', price:18, originalPrice:25, stock:150, sales:760, isHot:0, isNew:1, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/f5a623/fff?text=楸块奔', images:['https://fakeimg.pl/400x400/f5a623/fff?text=楸块奔'] },
-    { _id:'g8', categoryId:'cat3', name:'鐑ら煭鑿?, description:'鏂伴矞闊彍锛岃挏钃夎皟鍛?, price:5, originalPrice:8, stock:300, sales:520, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/07c160/fff?text=闊彍', images:['https://fakeimg.pl/400x400/07c160/fff?text=闊彍'] },
-    { _id:'g9', categoryId:'cat3', name:'鐑よ寗瀛?, description:'鏁村彧闀胯寗瀛愶紝钂滆搲绮変笣', price:10, originalPrice:15, stock:200, sales:450, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/673ab7/fff?text=鑼勫瓙', images:['https://fakeimg.pl/400x400/673ab7/fff?text=鑼勫瓙'] },
-    { _id:'g10', categoryId:'cat3', name:'鐑ゅ湡璞嗙墖', description:'钖勫垏鍦熻眴鐗囷紝棣欒剢鍙彛', price:5, originalPrice:7, stock:400, sales:380, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/f5a623/fff?text=鍦熻眴', images:['https://fakeimg.pl/400x400/f5a623/fff?text=鍦熻眴'] },
-    { _id:'g11', categoryId:'cat4', name:'鍑夋媽榛勭摐', description:'鎷嶉粍鐡滐紝閰歌荆鐖藉彛', price:8, originalPrice:10, stock:200, sales:320, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/07c160/fff?text=榛勭摐', images:['https://fakeimg.pl/400x400/07c160/fff?text=榛勭摐'] },
-    { _id:'g12', categoryId:'cat4', name:'鐩愭按鑺辩敓', description:'浜旈鐩愭按鐓姳鐢?, price:6, originalPrice:8, stock:300, sales:280, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/d4232a/fff?text=鑺辩敓', images:['https://fakeimg.pl/400x400/d4232a/fff?text=鑺辩敓'] },
-    { _id:'g13', categoryId:'cat5', name:'闈掑矝鍟ら厭', description:'缁忓吀闈掑矝绾敓锛?00ml', price:12, originalPrice:15, stock:600, sales:3200, isHot:1, isNew:0, isRecommend:1, status:1, image:'https://fakeimg.pl/400x400/1989fa/fff?text=鍟ら厭', images:['https://fakeimg.pl/400x400/1989fa/fff?text=鍟ら厭'] },
-    { _id:'g14', categoryId:'cat5', name:'鍙箰', description:'鍐伴晣鍙彛鍙箰锛?30ml', price:5, originalPrice:6, stock:500, sales:1500, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/d4232a/fff?text=鍙箰', images:['https://fakeimg.pl/400x400/d4232a/fff?text=鍙箰'] },
-    { _id:'g15', categoryId:'cat6', name:'鐑ら澶?, description:'澶栭叆閲岃蒋锛屽ザ棣欓澶?, price:3, originalPrice:5, stock:200, sales:680, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/f5a623/fff?text=棣掑ご', images:['https://fakeimg.pl/400x400/f5a623/fff?text=棣掑ご'] },
-    { _id:'g16', categoryId:'cat6', name:'铔嬬倰楗?, description:'绮掔矑鍒嗘槑锛屽姞铔嬪姞钁?, price:10, originalPrice:12, stock:150, sales:410, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/f5a623/fff?text=鐐掗キ', images:['https://fakeimg.pl/400x400/f5a623/fff?text=鐐掗キ'] }
+    { _id:'g1', categoryId:'cat1', name:'招牌羊肉串', description:'精选内蒙古羊腿肉，秘制腌料腌制12小时', price:3, originalPrice:5, stock:500, sales:1680, isHot:1, isNew:0, isRecommend:1, status:1, image:'https://fakeimg.pl/400x400/d4232a/fff?text=羊肉串', images:['https://fakeimg.pl/400x400/d4232a/fff?text=羊肉串'] },
+    { _id:'g2', categoryId:'cat1', name:'秘制牛肉串', description:'澳洲进口牛肉，鲜嫩多汁', price:4, originalPrice:6, stock:400, sales:1420, isHot:1, isNew:0, isRecommend:1, status:1, image:'https://fakeimg.pl/400x400/e0484e/fff?text=牛肉串', images:['https://fakeimg.pl/400x400/e0484e/fff?text=牛肉串'] },
+    { _id:'g3', categoryId:'cat1', name:'蜜汁烤鸡翅', description:'奥尔良风味，外焦里嫩', price:8, originalPrice:12, stock:300, sales:980, isHot:1, isNew:0, isRecommend:1, status:1, image:'https://fakeimg.pl/400x400/f5a623/fff?text=鸡翅', images:['https://fakeimg.pl/400x400/f5a623/fff?text=鸡翅'] },
+    { _id:'g4', categoryId:'cat1', name:'烤五花肉', description:'肥瘦相间，油脂飘香', price:6, originalPrice:8, stock:350, sales:1250, isHot:1, isNew:0, isRecommend:1, status:1, image:'https://fakeimg.pl/400x400/d4232a/fff?text=五花肉', images:['https://fakeimg.pl/400x400/d4232a/fff?text=五花肉'] },
+    { _id:'g5', categoryId:'cat2', name:'蒜蓉烤生蚝', description:'新鲜生蚝配秘制蒜蓉酱', price:15, originalPrice:20, stock:200, sales:2100, isHot:1, isNew:0, isRecommend:1, status:1, image:'https://fakeimg.pl/400x400/1989fa/fff?text=生蚝', images:['https://fakeimg.pl/400x400/1989fa/fff?text=生蚝'] },
+    { _id:'g6', categoryId:'cat2', name:'烤大虾', description:'渤海湾对虾，个大肉弹', price:12, originalPrice:16, stock:180, sales:890, isHot:0, isNew:0, isRecommend:1, status:1, image:'https://fakeimg.pl/400x400/e86c71/fff?text=大虾', images:['https://fakeimg.pl/400x400/e86c71/fff?text=大虾'] },
+    { _id:'g7', categoryId:'cat2', name:'烤鱿鱼', description:'整只大鱿鱼，酱香浓郁', price:18, originalPrice:25, stock:150, sales:760, isHot:0, isNew:1, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/f5a623/fff?text=鱿鱼', images:['https://fakeimg.pl/400x400/f5a623/fff?text=鱿鱼'] },
+    { _id:'g8', categoryId:'cat3', name:'烤韭菜', description:'新鲜韭菜，蒜蓉调味', price:5, originalPrice:8, stock:300, sales:520, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/07c160/fff?text=韭菜', images:['https://fakeimg.pl/400x400/07c160/fff?text=韭菜'] },
+    { _id:'g9', categoryId:'cat3', name:'烤茄子', description:'整只长茄子，蒜蓉粉丝', price:10, originalPrice:15, stock:200, sales:450, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/673ab7/fff?text=茄子', images:['https://fakeimg.pl/400x400/673ab7/fff?text=茄子'] },
+    { _id:'g10', categoryId:'cat3', name:'烤土豆片', description:'薄切土豆片，香脆可口', price:5, originalPrice:7, stock:400, sales:380, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/f5a623/fff?text=土豆', images:['https://fakeimg.pl/400x400/f5a623/fff?text=土豆'] },
+    { _id:'g11', categoryId:'cat4', name:'凉拌黄瓜', description:'拍黄瓜，酸辣爽口', price:8, originalPrice:10, stock:200, sales:320, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/07c160/fff?text=黄瓜', images:['https://fakeimg.pl/400x400/07c160/fff?text=黄瓜'] },
+    { _id:'g12', categoryId:'cat4', name:'盐水花生', description:'五香盐水煮花生', price:6, originalPrice:8, stock:300, sales:280, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/d4232a/fff?text=花生', images:['https://fakeimg.pl/400x400/d4232a/fff?text=花生'] },
+    { _id:'g13', categoryId:'cat5', name:'青岛啤酒', description:'经典青岛纯生，500ml', price:12, originalPrice:15, stock:600, sales:3200, isHot:1, isNew:0, isRecommend:1, status:1, image:'https://fakeimg.pl/400x400/1989fa/fff?text=啤酒', images:['https://fakeimg.pl/400x400/1989fa/fff?text=啤酒'] },
+    { _id:'g14', categoryId:'cat5', name:'可乐', description:'冰镇可口可乐，330ml', price:5, originalPrice:6, stock:500, sales:1500, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/d4232a/fff?text=可乐', images:['https://fakeimg.pl/400x400/d4232a/fff?text=可乐'] },
+    { _id:'g15', categoryId:'cat6', name:'烤馒头', description:'外酥里软，奶香馒头', price:3, originalPrice:5, stock:200, sales:680, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/f5a623/fff?text=馒头', images:['https://fakeimg.pl/400x400/f5a623/fff?text=馒头'] },
+    { _id:'g16', categoryId:'cat6', name:'蛋炒饭', description:'粒粒分明，加蛋加葱', price:10, originalPrice:12, stock:150, sales:410, isHot:0, isNew:0, isRecommend:0, status:1, image:'https://fakeimg.pl/400x400/f5a623/fff?text=炒饭', images:['https://fakeimg.pl/400x400/f5a623/fff?text=炒饭'] }
   ];
   if (table === 'orders') {
     var now = new Date();
     var samples = [];
-    var names = ['鐜嬪厛鐢?,'鏉庡コ澹?,'寮犲厛鐢?,'鍒樺コ澹?,'闄堝厛鐢?,'璧靛コ澹?];
+    var names = ['王先生','李女士','张先生','刘女士','陈先生','赵女士'];
     for (var i = 0; i < 8; i++) {
       var t = new Date(now - (i * 3600000 * 3 + i * 1800000));
       var status = [0,1,1,2,3,3,4,5][i];
@@ -764,30 +768,30 @@ function getDefaultData(table) {
         _id: 'ord' + (i+1),
         orderNo: '20260711' + (100000 + i),
         user: { nickname: names[i] },
-        items: [{ name: ['缇婅倝涓?,'鐢熻殱','楦＄繀','鍟ら厭','鐗涜倝涓?,'澶ц櫨','鍙箰','棣掑ご'][i], price: [3,15,8,12,4,12,5,3][i], quantity: [10,3,2,4,5,2,1,3][i] }],
+        items: [{ name: ['羊肉串','生蚝','鸡翅','啤酒','牛肉串','大虾','可乐','馒头'][i], price: [3,15,8,12,4,12,5,3][i], quantity: [10,3,2,4,5,2,1,3][i] }],
         totalAmount: [30,45,16,48,20,24,5,9][i],
         status: status,
         createdAt: t.toISOString().split('T')[0] + ' ' + t.toTimeString().split(' ')[0],
-        remark: ['澶氭斁杈?,'涓嶈钁?,'','鍔犲啺','','','灏戠洂',''][i],
-        address: { name: names[i], phone: '1380000' + (1000+i), address: '鏌愭煇甯傛煇鏌愬尯鏌愭煇璺? + (i+1) + '鍙? }
+        remark: ['多放辣','不要葱','','加冰','','','少盐',''][i],
+        address: { name: names[i], phone: '1380000' + (1000+i), address: '某某市某某区某某路' + (i+1) + '号' }
       });
     }
     return samples;
   }
   if (table === 'coupons') return [
-    { _id:'cp1', name:'鏂扮敤鎴锋弧50鍑?0', type:1, discount:10, value:10, minAmount:50, total:200, received:86, used:42, expireDays:30, status:1 },
-    { _id:'cp2', name:'鎷涚墝鐑や覆婊?0鍑?', type:1, discount:5, value:5, minAmount:20, total:500, received:320, used:180, expireDays:15, status:1 },
-    { _id:'cp3', name:'鍏ㄥ満95鎶?, type:2, discount:0.95, value:0.95, minAmount:0, total:300, received:150, used:90, expireDays:7, status:1 },
-    { _id:'cp4', name:'澶忓鍟ら厭婊?0鍑?', type:1, discount:8, value:8, minAmount:30, total:400, received:0, used:0, expireDays:30, status:0 },
-    { _id:'cp5', name:'鏂板搧灏濋矞鏃犻棬妲?, type:3, discount:3, value:3, minAmount:0, total:100, received:100, used:78, expireDays:7, status:1 }
+    { _id:'cp1', name:'新用户满50减10', type:1, discount:10, value:10, minAmount:50, total:200, received:86, used:42, expireDays:30, status:1 },
+    { _id:'cp2', name:'招牌烤串满20减5', type:1, discount:5, value:5, minAmount:20, total:500, received:320, used:180, expireDays:15, status:1 },
+    { _id:'cp3', name:'全场95折', type:2, discount:0.95, value:0.95, minAmount:0, total:300, received:150, used:90, expireDays:7, status:1 },
+    { _id:'cp4', name:'夏季啤酒满30减8', type:1, discount:8, value:8, minAmount:30, total:400, received:0, used:0, expireDays:30, status:0 },
+    { _id:'cp5', name:'新品尝鲜无门槛', type:3, discount:3, value:3, minAmount:0, total:100, received:100, used:78, expireDays:7, status:1 }
   ];
   if (table === 'banners') return [
-    { _id:'bn1', title:'澶忔棩鐑х儰鑺?, image:'https://fakeimg.pl/750x300/d4232a/fff?text=澶忔棩鐑х儰鑺?, linkType:'', linkValue:'', sort:1, status:1 },
-    { _id:'bn2', title:'鏂板搧涓婃灦', image:'https://fakeimg.pl/750x300/f5a623/fff?text=鏂板搧涓婃灦', linkType:'', linkValue:'', sort:2, status:1 },
-    { _id:'bn3', title:'浼氬憳涓撲韩浼樻儬', image:'https://fakeimg.pl/750x300/e0484e/fff?text=浼氬憳涓撲韩', linkType:'', linkValue:'', sort:3, status:1 }
+    { _id:'bn1', title:'夏日烧烤节', image:'https://fakeimg.pl/750x300/d4232a/fff?text=夏日烧烤节', linkType:'', linkValue:'', sort:1, status:1 },
+    { _id:'bn2', title:'新品上架', image:'https://fakeimg.pl/750x300/f5a623/fff?text=新品上架', linkType:'', linkValue:'', sort:2, status:1 },
+    { _id:'bn3', title:'会员专享优惠', image:'https://fakeimg.pl/750x300/e0484e/fff?text=会员专享', linkType:'', linkValue:'', sort:3, status:1 }
   ];
   if (table === 'settings') return {
-    name:'姊ф閲岀儰鍚?, logo:'', phone:'13800000000', address:'鏌愭煇甯傛煇鏌愬尯鏌愭煇璺?8鍙?,
+    name:'梧桐里烤吧', logo:'', phone:'13800000000', address:'某某市某某区某某路88号',
     openTime:'16:00', startTime:'16:00', closeTime:'02:00', endTime:'02:00',
     minPrice:30, deliveryFee:5, packingFee:2, deliveryRange:5000
   };
@@ -814,7 +818,7 @@ function showToast(msg, type) {
 
 function openModal(title) {
   document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalBody').innerHTML = '<div style="text-align:center;padding:40px;color:#999;">鍔犺浇涓?..</div>';
+  document.getElementById('modalBody').innerHTML = '<div style="text-align:center;padding:40px;color:#999;">加载中...</div>';
   document.getElementById('modalOverlay').style.display = 'flex';
 }
 
@@ -829,12 +833,12 @@ function escHtml(str) {
 
 function renderPagination(id, current, total, callback) {
   if (total <= 1) { document.getElementById(id).innerHTML = ''; return; }
-  var html = '<button ' + (current <= 1 ? 'disabled' : '') + '>涓婁竴椤?/button>';
+  var html = '<button ' + (current <= 1 ? 'disabled' : '') + '>上一页</button>';
   for (var i = 1; i <= total; i++) {
     if (i === current) html += '<button class="active">' + i + '</button>';
     else html += '<button>' + i + '</button>';
   }
-  html += '<button ' + (current >= total ? 'disabled' : '') + '>涓嬩竴椤?/button>';
+  html += '<button ' + (current >= total ? 'disabled' : '') + '>下一页</button>';
   var el = document.getElementById(id);
   el.innerHTML = html;
   var btns = el.querySelectorAll('button');
@@ -842,8 +846,8 @@ function renderPagination(id, current, total, callback) {
     (function(idx) {
       btns[idx].addEventListener('click', function() {
         var txt = btns[idx].textContent;
-        if (txt === '涓婁竴椤?) { if (current > 1) callback(current - 1); }
-        else if (txt === '涓嬩竴椤?) { if (current < total) callback(current + 1); }
+        if (txt === '上一页') { if (current > 1) callback(current - 1); }
+        else if (txt === '下一页') { if (current < total) callback(current + 1); }
         else { var p = parseInt(txt); if (p && p !== current) callback(p); }
       });
     })(j);
@@ -856,12 +860,13 @@ function login(username, password) {
   if (username === 'admin' && password === '123456') {
     token = 'offline_token_admin';
     localStorage.setItem('adminToken', token);
-    localStorage.setItem('adminInfo', JSON.stringify({ username: 'admin', nickname: '绠＄悊鍛?, role: 'super' }));
+    localStorage.setItem('adminInfo', JSON.stringify({ username: 'admin', nickname: '管理员', role: 'super' }));
     document.getElementById('loginOverlay').style.display = 'none';
-    showToast('鐧诲綍鎴愬姛', 'success');
-    db(); // 鍒濆鍖栭粯璁ゆ暟鎹?    renderDashboard();
+    showToast('登录成功', 'success');
+    db(); // 初始化默认数据
+    renderDashboard();
   } else {
-    document.getElementById('loginError').textContent = '鐢ㄦ埛鍚嶆垨瀵嗙爜閿欒锛堥粯璁?admin/123456锛?;
+    document.getElementById('loginError').textContent = '用户名或密码错误（默认 admin/123456）';
   }
 }
 
@@ -898,7 +903,7 @@ function renderDashboard() {
   var todayRevenue = 0;
   todayOrders.forEach(function(o) { if (o.status !== 4) todayRevenue += (o.totalAmount || 0); });
   document.getElementById('statOrderCount').textContent = todayOrders.length;
-  document.getElementById('statRevenue').textContent = '楼' + todayRevenue.toFixed(2);
+  document.getElementById('statRevenue').textContent = '¥' + todayRevenue.toFixed(2);
   document.getElementById('statGoodsCount').textContent = goods.length;
   document.getElementById('statUserCount').textContent = '128';
 
@@ -915,7 +920,7 @@ function renderDashboard() {
   hotArr.sort(function(a,b) { return b.sales - a.sales; });
   hotArr = hotArr.slice(0, 10);
   var hHtml = '';
-  if (hotArr.length === 0) hHtml = '<tr><td colspan="3" style="text-align:center;color:#999;">鏆傛棤鏁版嵁</td></tr>';
+  if (hotArr.length === 0) hHtml = '<tr><td colspan="3" style="text-align:center;color:#999;">暂无数据</td></tr>';
   else {
     for (var i = 0; i < hotArr.length; i++) {
       hHtml += '<tr><td>' + (i+1) + '</td><td>' + escHtml(hotArr[i].name) + '</td><td>' + hotArr[i].sales + '</td></tr>';
@@ -946,7 +951,7 @@ function renderDashboard() {
   var colors = ['#d4232a','#e0484e','#e86c71','#f09094','#f5a623','#f7b84d','#f9cc77'];
   keys.forEach(function(k, i) {
     var h = Math.max((dailyMap[k] / maxVal * 220), 4);
-    chartHtml += '<div class="chart-bar-item"><div class="chart-bar-val">楼' + dailyMap[k].toFixed(0) + '</div>';
+    chartHtml += '<div class="chart-bar-item"><div class="chart-bar-val">¥' + dailyMap[k].toFixed(0) + '</div>';
     chartHtml += '<div class="chart-bar" style="height:' + h.toFixed(0) + 'px;background:' + colors[i] + ';"></div>';
     chartHtml += '<div class="chart-bar-date">' + k + '</div></div>';
   });
@@ -981,7 +986,7 @@ function loadCategoryOptions() {
   var cats = read('categories');
   var sel = document.getElementById('goodsCategoryFilter');
   var cur = sel.value;
-  var html = '<option value="">鍏ㄩ儴鍒嗙被</option>';
+  var html = '<option value="">全部分类</option>';
   cats.forEach(function(c) { html += '<option value="' + c._id + '">' + escHtml(c.name) + '</option>'; });
   sel.innerHTML = html;
   sel.value = cur;
@@ -990,57 +995,57 @@ function loadCategoryOptions() {
 function renderGoodsTable(list) {
   var tbody = document.getElementById('goodsTbody');
   if (!list.length) {
-    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#999;padding:40px;">鏆傛棤鍟嗗搧鏁版嵁</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:#999;padding:40px;">暂无商品数据</td></tr>';
     return;
   }
   var html = '';
   list.forEach(function(g) {
-    var stTag = g.status === 1 ? '<span class="tag tag-success">涓婃灦</span>' : '<span class="tag tag-gray">涓嬫灦</span>';
+    var stTag = g.status === 1 ? '<span class="tag tag-success">上架</span>' : '<span class="tag tag-gray">下架</span>';
     var imgSrc = (g.images && g.images.length) ? g.images[0] : (g.image || '');
     var tags = '';
-    if (g.isHot === 1) tags += '<span class="tag tag-primary" style="margin-left:4px;">鐑攢</span>';
-    if (g.isNew === 1) tags += '<span class="tag tag-info" style="margin-left:4px;">鏂板搧</span>';
-    if (g.isRecommend === 1) tags += '<span class="tag tag-warning" style="margin-left:4px;">鎺ㄨ崘</span>';
-    html += '<tr><td>' + (imgSrc ? '<img src="' + escHtml(imgSrc) + '" class="table-img" onerror="this.style.display=\'none\'">' : '鏃犲浘') + '</td>';
+    if (g.isHot === 1) tags += '<span class="tag tag-primary" style="margin-left:4px;">热销</span>';
+    if (g.isNew === 1) tags += '<span class="tag tag-info" style="margin-left:4px;">新品</span>';
+    if (g.isRecommend === 1) tags += '<span class="tag tag-warning" style="margin-left:4px;">推荐</span>';
+    html += '<tr><td>' + (imgSrc ? '<img src="' + escHtml(imgSrc) + '" class="table-img" onerror="this.style.display=\'none\'">' : '无图') + '</td>';
     html += '<td>' + escHtml(g.name) + tags + '</td><td>' + escHtml(g.categoryName||'') + '</td>';
-    html += '<td>楼' + (g.price||0).toFixed(2) + '</td><td>' + (g.stock||0) + '</td><td>' + (g.sales||0) + '</td><td>' + stTag + '</td>';
+    html += '<td>¥' + (g.price||0).toFixed(2) + '</td><td>' + (g.stock||0) + '</td><td>' + (g.sales||0) + '</td><td>' + stTag + '</td>';
     html += '<td><div class="row-actions">';
-    html += '<button class="btn btn-info btn-sm" onclick="showGoodsForm(\'' + g._id + '\')">缂栬緫</button>';
-    if (g.status === 1) html += '<button class="btn btn-warning btn-sm" onclick="toggleGoodsStatus(\'' + g._id + '\',0)">涓嬫灦</button>';
-    else html += '<button class="btn btn-success btn-sm" onclick="toggleGoodsStatus(\'' + g._id + '\',1)">涓婃灦</button>';
-    html += '<button class="btn btn-danger btn-sm" onclick="deleteGoods(\'' + g._id + '\')">鍒犻櫎</button>';
+    html += '<button class="btn btn-info btn-sm" onclick="showGoodsForm(\'' + g._id + '\')">编辑</button>';
+    if (g.status === 1) html += '<button class="btn btn-warning btn-sm" onclick="toggleGoodsStatus(\'' + g._id + '\',0)">下架</button>';
+    else html += '<button class="btn btn-success btn-sm" onclick="toggleGoodsStatus(\'' + g._id + '\',1)">上架</button>';
+    html += '<button class="btn btn-danger btn-sm" onclick="deleteGoods(\'' + g._id + '\')">删除</button>';
     html += '</div></td></tr>';
   });
   tbody.innerHTML = html;
 }
 
 function showGoodsForm(goodsId) {
-  openModal(goodsId ? '缂栬緫鍟嗗搧' : '鏂板鍟嗗搧');
+  openModal(goodsId ? '编辑商品' : '新增商品');
   var goods = read('goods');
   var g = goodsId ? goods.find(function(x) { return x._id === goodsId; }) || {} : {};
   var cats = read('categories');
   var catOpts = cats.map(function(c) { return '<option value="' + c._id + '"' + (g.categoryId === c._id ? ' selected' : '') + '>' + escHtml(c.name) + '</option>'; }).join('');
   var html = '<form id="goodsForm">';
-  html += '<div class="form-row"><div class="form-group form-group-half"><label>鍟嗗搧鍚嶇О</label><input type="text" id="gfName" class="form-input" value="' + escHtml(g.name||'') + '"></div>';
-  html += '<div class="form-group form-group-half"><label>鍒嗙被</label><select id="gfCategory" class="form-select"><option value="">璇烽€夋嫨</option>' + catOpts + '</select></div></div>';
-  html += '<div class="form-group"><label>鎻忚堪</label><textarea id="gfDesc" class="form-textarea">' + escHtml(g.description||'') + '</textarea></div>';
-  html += '<div class="form-row"><div class="form-group form-group-half"><label>浠锋牸 (鍏?</label><input type="number" id="gfPrice" class="form-input" step="0.01" min="0" value="' + (g.price||'') + '"></div>';
-  html += '<div class="form-group form-group-half"><label>鍘熶环 (鍏?</label><input type="number" id="gfOrigPrice" class="form-input" step="0.01" min="0" value="' + (g.originalPrice||'') + '"></div></div>';
-  html += '<div class="form-row"><div class="form-group form-group-half"><label>搴撳瓨</label><input type="number" id="gfStock" class="form-input" min="0" value="' + (g.stock!==undefined?g.stock:0) + '"></div>';
+  html += '<div class="form-row"><div class="form-group form-group-half"><label>商品名称</label><input type="text" id="gfName" class="form-input" value="' + escHtml(g.name||'') + '"></div>';
+  html += '<div class="form-group form-group-half"><label>分类</label><select id="gfCategory" class="form-select"><option value="">请选择</option>' + catOpts + '</select></div></div>';
+  html += '<div class="form-group"><label>描述</label><textarea id="gfDesc" class="form-textarea">' + escHtml(g.description||'') + '</textarea></div>';
+  html += '<div class="form-row"><div class="form-group form-group-half"><label>价格 (元)</label><input type="number" id="gfPrice" class="form-input" step="0.01" min="0" value="' + (g.price||'') + '"></div>';
+  html += '<div class="form-group form-group-half"><label>原价 (元)</label><input type="number" id="gfOrigPrice" class="form-input" step="0.01" min="0" value="' + (g.originalPrice||'') + '"></div></div>';
+  html += '<div class="form-row"><div class="form-group form-group-half"><label>库存</label><input type="number" id="gfStock" class="form-input" min="0" value="' + (g.stock!==undefined?g.stock:0) + '"></div>';
   var imgVal = g.image||(g.images?g.images[0]:'')||'';
-  html += '<div class="form-group form-group-half"><label>鍟嗗搧鍥剧墖</label><div id="gfImgPreview" style="margin-bottom:8px;">' + (imgVal ? '<img src="'+escHtml(imgVal)+'" style="width:100%;max-height:200px;object-fit:contain;border-radius:8px;border:1px solid #eee;">' : '<div style="width:100%;height:120px;border:2px dashed #ddd;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#999;">鏈€夋嫨鍥剧墖</div>') + '</div>';
+  html += '<div class="form-group form-group-half"><label>商品图片</label><div id="gfImgPreview" style="margin-bottom:8px;">' + (imgVal ? '<img src="'+escHtml(imgVal)+'" style="width:100%;max-height:200px;object-fit:contain;border-radius:8px;border:1px solid #eee;">' : '<div style="width:100%;height:120px;border:2px dashed #ddd;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#999;">未选择图片</div>') + '</div>';
   html += '<input type="file" id="gfImageFile" accept="image/*" onchange="previewGoodsImage()" style="margin-bottom:8px;">';
-  html += '<input type="text" id="gfImage" class="form-input" value="' + escHtml(imgVal) + '" placeholder="涔熷彲杈撳叆鍥剧墖URL"></div></div>';
-  html += '<div class="form-row"><div class="form-group form-group-half"><label>鐘舵€?/label><div style="display:flex;align-items:center;height:40px;">';
-  html += '<label class="form-check"><input type="radio" name="gfStatus" value="1" ' + (g.status!==0?'checked':'') + '> 涓婃灦</label>';
-  html += '<label class="form-check" style="margin-left:20px;"><input type="radio" name="gfStatus" value="0" ' + (g.status===0?'checked':'') + '> 涓嬫灦</label></div></div>';
-  html += '<div class="form-group form-group-half"><label>鏍囩</label><div style="display:flex;align-items:center;height:40px;">';
-  html += '<label class="form-check"><input type="checkbox" id="gfHot" ' + (g.isHot?'checked':'') + '> 鐑攢</label>';
-  html += '<label class="form-check" style="margin-left:16px;"><input type="checkbox" id="gfNew" ' + (g.isNew?'checked':'') + '> 鏂板搧</label>';
-  html += '<label class="form-check" style="margin-left:16px;"><input type="checkbox" id="gfRecomm" ' + (g.isRecommend?'checked':'') + '> 鎺ㄨ崘</label></div></div></div>';
+  html += '<input type="text" id="gfImage" class="form-input" value="' + escHtml(imgVal) + '" placeholder="也可输入图片URL"></div></div>';
+  html += '<div class="form-row"><div class="form-group form-group-half"><label>状态</label><div style="display:flex;align-items:center;height:40px;">';
+  html += '<label class="form-check"><input type="radio" name="gfStatus" value="1" ' + (g.status!==0?'checked':'') + '> 上架</label>';
+  html += '<label class="form-check" style="margin-left:20px;"><input type="radio" name="gfStatus" value="0" ' + (g.status===0?'checked':'') + '> 下架</label></div></div>';
+  html += '<div class="form-group form-group-half"><label>标签</label><div style="display:flex;align-items:center;height:40px;">';
+  html += '<label class="form-check"><input type="checkbox" id="gfHot" ' + (g.isHot?'checked':'') + '> 热销</label>';
+  html += '<label class="form-check" style="margin-left:16px;"><input type="checkbox" id="gfNew" ' + (g.isNew?'checked':'') + '> 新品</label>';
+  html += '<label class="form-check" style="margin-left:16px;"><input type="checkbox" id="gfRecomm" ' + (g.isRecommend?'checked':'') + '> 推荐</label></div></div></div>';
   html += '<input type="hidden" id="gfId" value="' + (g._id||'') + '">';
   html += '</form>';
-  html += '<div class="modal-footer"><button class="btn btn-default" onclick="closeModal()">鍙栨秷</button><button class="btn btn-primary" onclick="saveGoods()">淇濆瓨</button></div>';
+  html += '<div class="modal-footer"><button class="btn btn-default" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveGoods()">保存</button></div>';
   document.getElementById('modalBody').innerHTML = html;
 }
 
@@ -1061,7 +1066,7 @@ function saveGoods() {
     isNew: document.getElementById('gfNew').checked ? 1 : 0,
     isRecommend: document.getElementById('gfRecomm').checked ? 1 : 0
   };
-  if (!body.name) { showToast('璇疯緭鍏ュ晢鍝佸悕绉?,'warning'); return; }
+  if (!body.name) { showToast('请输入商品名称','warning'); return; }
   var list = read('goods');
   if (id) {
     var idx = list.findIndex(function(x) { return x._id === id; });
@@ -1071,7 +1076,7 @@ function saveGoods() {
     list.unshift(body);
   }
   write('goods', list);
-  showToast(id ? '鍟嗗搧鏇存柊鎴愬姛' : '鍟嗗搧鍒涘缓鎴愬姛', 'success');
+  showToast(id ? '商品更新成功' : '商品创建成功', 'success');
   closeModal();
   loadGoodsList(currentPage.goods);
 }
@@ -1080,15 +1085,15 @@ function toggleGoodsStatus(id, status) {
   var list = read('goods');
   var idx = list.findIndex(function(x) { return x._id === id; });
   if (idx >= 0) { list[idx].status = status; write('goods', list); }
-  showToast(status === 1 ? '宸蹭笂鏋? : '宸蹭笅鏋?, 'success');
+  showToast(status === 1 ? '已上架' : '已下架', 'success');
   loadGoodsList(currentPage.goods);
 }
 
 function deleteGoods(id) {
-  if (!confirm('纭畾鍒犻櫎璇ュ晢鍝佸悧锛?)) return;
+  if (!confirm('确定删除该商品吗？')) return;
   var list = read('goods');
   write('goods', list.filter(function(x) { return x._id !== id; }));
-  showToast('鍒犻櫎鎴愬姛', 'success');
+  showToast('删除成功', 'success');
   loadGoodsList(currentPage.goods);
 }
 
@@ -1101,47 +1106,47 @@ function loadCategories() {
   });
   var tbody = document.getElementById('categoriesTbody');
   if (!cats.length) {
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#999;padding:40px;">鏆傛棤鍒嗙被</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#999;padding:40px;">暂无分类</td></tr>';
     return;
   }
   var html = '';
   cats.forEach(function(c) {
-    var st = c.status===1 ? '<span class="tag tag-success">鍚敤</span>' : '<span class="tag tag-gray">绂佺敤</span>';
+    var st = c.status===1 ? '<span class="tag tag-success">启用</span>' : '<span class="tag tag-gray">禁用</span>';
     html += '<tr><td>' + escHtml(c.name) + '</td><td>' + (c.icon||'-') + '</td><td>' + (c.sort||0) + '</td><td>' + st + '</td><td>' + (c.goodsCount||0) + '</td>';
-    html += '<td><div class="row-actions"><button class="btn btn-info btn-sm" onclick="showCategoryForm(\''+c._id+'\')">缂栬緫</button><button class="btn btn-danger btn-sm" onclick="deleteCategory(\''+c._id+'\')">鍒犻櫎</button></div></td></tr>';
+    html += '<td><div class="row-actions"><button class="btn btn-info btn-sm" onclick="showCategoryForm(\''+c._id+'\')">编辑</button><button class="btn btn-danger btn-sm" onclick="deleteCategory(\''+c._id+'\')">删除</button></div></td></tr>';
   });
   tbody.innerHTML = html;
 }
 
 function showCategoryForm(catId) {
-  openModal(catId ? '缂栬緫鍒嗙被' : '鏂板鍒嗙被');
+  openModal(catId ? '编辑分类' : '新增分类');
   var cats = read('categories');
   var c = catId ? cats.find(function(x) { return x._id === catId; }) || {} : {};
-  var html = '<form id="catForm"><div class="form-group"><label>鍒嗙被鍚嶇О</label><input type="text" id="cfName" class="form-input" value="' + escHtml(c.name||'') + '"></div>';
-  html += '<div class="form-group"><label>鍥炬爣 (emoji鎴栨枃瀛?</label><input type="text" id="cfIcon" class="form-input" value="' + escHtml(c.icon||'') + '" placeholder="濡? 馃崠"></div>';
-  html += '<div class="form-row"><div class="form-group form-group-half"><label>鎺掑簭</label><input type="number" id="cfSort" class="form-input" min="0" value="' + (c.sort||0) + '"></div>';
-  html += '<div class="form-group form-group-half"><label>鐘舵€?/label><select id="cfStatus" class="form-select"><option value="1" '+(c.status!==0?'selected':'')+'>鍚敤</option><option value="0" '+(c.status===0?'selected':'')+'>绂佺敤</option></select></div></div>';
+  var html = '<form id="catForm"><div class="form-group"><label>分类名称</label><input type="text" id="cfName" class="form-input" value="' + escHtml(c.name||'') + '"></div>';
+  html += '<div class="form-group"><label>图标 (emoji或文字)</label><input type="text" id="cfIcon" class="form-input" value="' + escHtml(c.icon||'') + '" placeholder="如: 🍖"></div>';
+  html += '<div class="form-row"><div class="form-group form-group-half"><label>排序</label><input type="number" id="cfSort" class="form-input" min="0" value="' + (c.sort||0) + '"></div>';
+  html += '<div class="form-group form-group-half"><label>状态</label><select id="cfStatus" class="form-select"><option value="1" '+(c.status!==0?'selected':'')+'>启用</option><option value="0" '+(c.status===0?'selected':'')+'>禁用</option></select></div></div>';
   html += '<input type="hidden" id="cfId" value="'+(c._id||'')+'"></form>';
-  html += '<div class="modal-footer"><button class="btn btn-default" onclick="closeModal()">鍙栨秷</button><button class="btn btn-primary" onclick="saveCategory()">淇濆瓨</button></div>';
+  html += '<div class="modal-footer"><button class="btn btn-default" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveCategory()">保存</button></div>';
   document.getElementById('modalBody').innerHTML = html;
 }
 
 function saveCategory() {
   var id = document.getElementById('cfId').value;
   var body = { name: document.getElementById('cfName').value, icon: document.getElementById('cfIcon').value, sort: parseInt(document.getElementById('cfSort').value)||0, status: parseInt(document.getElementById('cfStatus').value) };
-  if (!body.name) { showToast('璇疯緭鍏ュ垎绫诲悕绉?,'warning'); return; }
+  if (!body.name) { showToast('请输入分类名称','warning'); return; }
   var list = read('categories');
   if (id) { var idx = list.findIndex(function(x){return x._id===id}); if(idx>=0) { body._id = id; list[idx] = body; } }
   else { body._id = genId(); list.push(body); }
   write('categories', list);
-  showToast(id ? '鍒嗙被鏇存柊鎴愬姛' : '鍒嗙被鍒涘缓鎴愬姛', 'success');
+  showToast(id ? '分类更新成功' : '分类创建成功', 'success');
   closeModal(); loadCategories();
 }
 
 function deleteCategory(id) {
-  if (!confirm('纭畾鍒犻櫎璇ュ垎绫诲悧锛熷叧鑱斿晢鍝佷笉浼氬垹闄ゃ€?)) return;
+  if (!confirm('确定删除该分类吗？关联商品不会删除。')) return;
   write('categories', read('categories').filter(function(x) { return x._id !== id; }));
-  showToast('鍒犻櫎鎴愬姛', 'success'); loadCategories();
+  showToast('删除成功', 'success'); loadCategories();
 }
 
 // ==================== Image Helper ====================
@@ -1187,23 +1192,23 @@ function loadOrders(page) {
 function renderOrdersTable(list) {
   var tbody = document.getElementById('ordersTbody');
   if (!list.length) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#999;padding:40px;">鏆傛棤璁㈠崟鏁版嵁</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#999;padding:40px;">暂无订单数据</td></tr>';
     return;
   }
-  var sm = {0:['寰呬粯娆?,'tag-status-0'],1:['宸叉敮浠?,'tag-status-1'],2:['閰嶉€佷腑','tag-status-2'],3:['宸插畬鎴?,'tag-status-3'],4:['宸插彇娑?,'tag-status-4'],5:['鍞悗涓?,'tag-status-5']};
+  var sm = {0:['待付款','tag-status-0'],1:['已支付','tag-status-1'],2:['配送中','tag-status-2'],3:['已完成','tag-status-3'],4:['已取消','tag-status-4'],5:['售后中','tag-status-5']};
   var html = '';
   list.forEach(function(o) {
-    var st = sm[o.status]||['鏈煡',''];
+    var st = sm[o.status]||['未知',''];
     var summary = '';
-    if (o.items && o.items.length) summary = o.items[0].name + (o.items.length>1?' 绛?+o.items.length+'浠?:'');
+    if (o.items && o.items.length) summary = o.items[0].name + (o.items.length>1?' 等'+o.items.length+'件':'');
     html += '<tr><td>' + escHtml(o.orderNo||o._id) + '</td><td>' + escHtml((o.user||{}).nickname||(o.address||{}).name||'-') + '</td>';
-    html += '<td>' + escHtml(summary) + '</td><td>楼' + (o.totalAmount||0).toFixed(2) + '</td>';
+    html += '<td>' + escHtml(summary) + '</td><td>¥' + (o.totalAmount||0).toFixed(2) + '</td>';
     html += '<td><span class="tag '+st[1]+'">'+st[0]+'</span></td><td>'+(o.createdAt||'')+'</td>';
     html += '<td><div class="row-actions">';
-    html += '<button class="btn btn-info btn-sm" onclick="showOrderDetail(\''+o._id+'\')">璇︽儏</button>';
-    if (o.status===1) html += '<button class="btn btn-warning btn-sm" onclick="updateOrderStatus(\''+o._id+'\',2)">鍙戣揣</button>';
-    if (o.status===0||o.status===1) html += '<button class="btn btn-danger btn-sm" onclick="updateOrderStatus(\''+o._id+'\',4)">鍙栨秷</button>';
-    if (o.status===2) html += '<button class="btn btn-success btn-sm" onclick="updateOrderStatus(\''+o._id+'\',3)">瀹屾垚</button>';
+    html += '<button class="btn btn-info btn-sm" onclick="showOrderDetail(\''+o._id+'\')">详情</button>';
+    if (o.status===1) html += '<button class="btn btn-warning btn-sm" onclick="updateOrderStatus(\''+o._id+'\',2)">发货</button>';
+    if (o.status===0||o.status===1) html += '<button class="btn btn-danger btn-sm" onclick="updateOrderStatus(\''+o._id+'\',4)">取消</button>';
+    if (o.status===2) html += '<button class="btn btn-success btn-sm" onclick="updateOrderStatus(\''+o._id+'\',3)">完成</button>';
     html += '</div></td></tr>';
   });
   tbody.innerHTML = html;
@@ -1212,26 +1217,26 @@ function renderOrdersTable(list) {
 function showOrderDetail(id) {
   var list = read('orders');
   var o = list.find(function(x) { return x._id === id; });
-  if (!o) { showToast('璁㈠崟涓嶅瓨鍦?,'error'); return; }
-  openModal('璁㈠崟璇︽儏');
-  var sm = {0:['寰呬粯娆?,'tag-status-0'],1:['宸叉敮浠?,'tag-status-1'],2:['閰嶉€佷腑','tag-status-2'],3:['宸插畬鎴?,'tag-status-3'],4:['宸插彇娑?,'tag-status-4'],5:['鍞悗涓?,'tag-status-5']};
-  var st = sm[o.status]||['鏈煡',''];
+  if (!o) { showToast('订单不存在','error'); return; }
+  openModal('订单详情');
+  var sm = {0:['待付款','tag-status-0'],1:['已支付','tag-status-1'],2:['配送中','tag-status-2'],3:['已完成','tag-status-3'],4:['已取消','tag-status-4'],5:['售后中','tag-status-5']};
+  var st = sm[o.status]||['未知',''];
   var itemsHtml = '';
   (o.items||[]).forEach(function(it) {
-    itemsHtml += '<tr><td>'+escHtml(it.name||'')+'</td><td>楼'+(it.price||0).toFixed(2)+'</td><td>'+(it.quantity||1)+'</td><td>楼'+((it.price||0)*(it.quantity||1)).toFixed(2)+'</td></tr>';
+    itemsHtml += '<tr><td>'+escHtml(it.name||'')+'</td><td>¥'+(it.price||0).toFixed(2)+'</td><td>'+(it.quantity||1)+'</td><td>¥'+((it.price||0)*(it.quantity||1)).toFixed(2)+'</td></tr>';
   });
   var addr = o.address||{};
-  var html = '<div class="order-detail-section"><h4>璁㈠崟淇℃伅</h4><table class="order-detail-table"><tr><td>璁㈠崟鍙?/td><td>'+escHtml(o.orderNo||o._id)+'</td></tr>';
-  html += '<tr><td>鐘舵€?/td><td><span class="tag '+st[1]+'">'+st[0]+'</span></td></tr><tr><td>涓嬪崟鏃堕棿</td><td>'+(o.createdAt||'')+'</td></tr><tr><td>澶囨敞</td><td>'+escHtml(o.remark||'鏃?)+'</td></tr></table></div>';
-  html += '<div class="order-detail-section"><h4>鏀惰揣淇℃伅</h4><table class="order-detail-table"><tr><td>鏀惰揣浜?/td><td>'+escHtml(addr.name||'')+'</td></tr>';
-  html += '<tr><td>鐢佃瘽</td><td>'+escHtml(addr.phone||'')+'</td></tr><tr><td>鍦板潃</td><td>'+escHtml(addr.address||'')+'</td></tr></table></div>';
-  html += '<div class="order-detail-section"><h4>鍟嗗搧鏄庣粏</h4><table class="table"><thead><tr><th>鍟嗗搧</th><th>鍗曚环</th><th>鏁伴噺</th><th>灏忚</th></tr></thead><tbody>'+itemsHtml+'</tbody></table></div>';
-  html += '<div class="order-detail-section"><h4>璐圭敤</h4><table class="order-detail-table"><tr><td>瀹炰粯閲戦</td><td style="font-weight:bold;color:#d4232a;">楼'+(o.totalAmount||0).toFixed(2)+'</td></tr></table></div>';
+  var html = '<div class="order-detail-section"><h4>订单信息</h4><table class="order-detail-table"><tr><td>订单号</td><td>'+escHtml(o.orderNo||o._id)+'</td></tr>';
+  html += '<tr><td>状态</td><td><span class="tag '+st[1]+'">'+st[0]+'</span></td></tr><tr><td>下单时间</td><td>'+(o.createdAt||'')+'</td></tr><tr><td>备注</td><td>'+escHtml(o.remark||'无')+'</td></tr></table></div>';
+  html += '<div class="order-detail-section"><h4>收货信息</h4><table class="order-detail-table"><tr><td>收货人</td><td>'+escHtml(addr.name||'')+'</td></tr>';
+  html += '<tr><td>电话</td><td>'+escHtml(addr.phone||'')+'</td></tr><tr><td>地址</td><td>'+escHtml(addr.address||'')+'</td></tr></table></div>';
+  html += '<div class="order-detail-section"><h4>商品明细</h4><table class="table"><thead><tr><th>商品</th><th>单价</th><th>数量</th><th>小计</th></tr></thead><tbody>'+itemsHtml+'</tbody></table></div>';
+  html += '<div class="order-detail-section"><h4>费用</h4><table class="order-detail-table"><tr><td>实付金额</td><td style="font-weight:bold;color:#d4232a;">¥'+(o.totalAmount||0).toFixed(2)+'</td></tr></table></div>';
   html += '<div class="modal-footer">';
-  if (o.status===1) html += '<button class="btn btn-warning" onclick="updateOrderStatus(\''+o._id+'\',2);closeModal();">鍙戣揣</button>';
-  if (o.status===0||o.status===1) html += '<button class="btn btn-danger" onclick="updateOrderStatus(\''+o._id+'\',4);closeModal();">鍙栨秷璁㈠崟</button>';
-  if (o.status===2) html += '<button class="btn btn-success" onclick="updateOrderStatus(\''+o._id+'\',3);closeModal();">纭瀹屾垚</button>';
-  html += '<button class="btn btn-default" onclick="closeModal()">鍏抽棴</button></div>';
+  if (o.status===1) html += '<button class="btn btn-warning" onclick="updateOrderStatus(\''+o._id+'\',2);closeModal();">发货</button>';
+  if (o.status===0||o.status===1) html += '<button class="btn btn-danger" onclick="updateOrderStatus(\''+o._id+'\',4);closeModal();">取消订单</button>';
+  if (o.status===2) html += '<button class="btn btn-success" onclick="updateOrderStatus(\''+o._id+'\',3);closeModal();">确认完成</button>';
+  html += '<button class="btn btn-default" onclick="closeModal()">关闭</button></div>';
   document.getElementById('modalBody').innerHTML = html;
 }
 
@@ -1239,11 +1244,11 @@ function updateOrderStatus(id, status) {
   var list = read('orders');
   var idx = list.findIndex(function(x) { return x._id === id; });
   if (idx >= 0) { list[idx].status = status; write('orders', list); }
-  showToast('鐘舵€佹洿鏂版垚鍔?,'success');
+  showToast('状态更新成功','success');
   loadOrders(currentPage.orders);
 }
 
-function exportOrders() { showToast('绂荤嚎鐗堟殏涓嶆敮鎸佸鍑猴紝璇疯嚜琛屾嫹璐濇暟鎹?,'info'); }
+function exportOrders() { showToast('离线版暂不支持导出，请自行拷贝数据','info'); }
 
 // ==================== Coupons ====================
 function loadCoupons(page) {
@@ -1258,37 +1263,37 @@ function loadCoupons(page) {
 function renderCouponsTable(list) {
   var tbody = document.getElementById('couponsTbody');
   if (!list.length) {
-    tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#999;padding:40px;">鏆傛棤浼樻儬鍒?/td></tr>';
+    tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#999;padding:40px;">暂无优惠券</td></tr>';
     return;
   }
-  var tm = {1:'婊″噺鍒?,2:'鎶樻墸鍒?,3:'鏃犻棬妲涘埜'};
+  var tm = {1:'满减券',2:'折扣券',3:'无门槛券'};
   var html = '';
   list.forEach(function(c) {
-    var ts = tm[c.type]||'鏈煡';
-    var ds = c.type===2 ? ((c.discount||c.value||0)*10).toFixed(1)+'鎶? : '楼'+(c.discount||c.value||0).toFixed(2);
-    var th = c.minAmount ? '婊÷?+c.minAmount.toFixed(2) : '鏃犻棬妲?;
-    var st = c.status===1 ? '<span class="tag tag-success">鍚敤</span>' : '<span class="tag tag-gray">鍋滅敤</span>';
+    var ts = tm[c.type]||'未知';
+    var ds = c.type===2 ? ((c.discount||c.value||0)*10).toFixed(1)+'折' : '¥'+(c.discount||c.value||0).toFixed(2);
+    var th = c.minAmount ? '满¥'+c.minAmount.toFixed(2) : '无门槛';
+    var st = c.status===1 ? '<span class="tag tag-success">启用</span>' : '<span class="tag tag-gray">停用</span>';
     html += '<tr><td>'+escHtml(c.name)+'</td><td>'+ts+'</td><td>'+ds+'</td><td>'+th+'</td>';
     html += '<td>'+(c.total||0)+'</td><td>'+(c.received||0)+'</td><td>'+(c.used||0)+'</td>';
-    html += '<td>'+(c.expireDays?c.expireDays+'澶?:'-')+'</td><td>'+st+'</td>';
-    html += '<td><div class="row-actions"><button class="btn btn-info btn-sm" onclick="showCouponForm(\''+c._id+'\')">缂栬緫</button><button class="btn btn-danger btn-sm" onclick="deleteCoupon(\''+c._id+'\')">鍒犻櫎</button></div></td></tr>';
+    html += '<td>'+(c.expireDays?c.expireDays+'天':'-')+'</td><td>'+st+'</td>';
+    html += '<td><div class="row-actions"><button class="btn btn-info btn-sm" onclick="showCouponForm(\''+c._id+'\')">编辑</button><button class="btn btn-danger btn-sm" onclick="deleteCoupon(\''+c._id+'\')">删除</button></div></td></tr>';
   });
   tbody.innerHTML = html;
 }
 
 function showCouponForm(cpId) {
-  openModal(cpId ? '缂栬緫浼樻儬鍒? : '鏂板缓浼樻儬鍒?);
+  openModal(cpId ? '编辑优惠券' : '新建优惠券');
   var list = read('coupons');
   var c = cpId ? list.find(function(x) { return x._id === cpId; }) || {} : {};
-  var html = '<form id="cpForm"><div class="form-group"><label>鍚嶇О</label><input type="text" id="cpName" class="form-input" value="'+escHtml(c.name||'')+'"></div>';
-  html += '<div class="form-row"><div class="form-group form-group-half"><label>绫诲瀷</label><select id="cpType" class="form-select"><option value="1" '+(c.type===1||!c.type?'selected':'')+'>婊″噺鍒?/option><option value="2" '+(c.type===2?'selected':'')+'>鎶樻墸鍒?/option><option value="3" '+(c.type===3?'selected':'')+'>鏃犻棬妲涘埜</option></select></div>';
-  html += '<div class="form-group form-group-half"><label id="cpLabel">浼樻儬閲戦</label><input type="number" id="cpDiscount" class="form-input" step="0.01" min="0" value="'+(c.discount||c.value||0)+'"></div></div>';
-  html += '<div class="form-row"><div class="form-group form-group-half"><label>鏈€浣庢秷璐?(鍏?</label><input type="number" id="cpMin" class="form-input" step="0.01" min="0" value="'+(c.minAmount||0)+'"></div>';
-  html += '<div class="form-group form-group-half"><label>鍙戣閲?/label><input type="number" id="cpTotal" class="form-input" min="0" value="'+(c.total||0)+'"></div></div>';
-  html += '<div class="form-row"><div class="form-group form-group-half"><label>鏈夋晥澶╂暟</label><input type="number" id="cpDays" class="form-input" min="1" value="'+(c.expireDays||7)+'"></div>';
-  html += '<div class="form-group form-group-half"><label>鐘舵€?/label><select id="cpStatus" class="form-select"><option value="1" '+(c.status!==0?'selected':'')+'>鍚敤</option><option value="0" '+(c.status===0?'selected':'')+'>鍋滅敤</option></select></div></div>';
+  var html = '<form id="cpForm"><div class="form-group"><label>名称</label><input type="text" id="cpName" class="form-input" value="'+escHtml(c.name||'')+'"></div>';
+  html += '<div class="form-row"><div class="form-group form-group-half"><label>类型</label><select id="cpType" class="form-select"><option value="1" '+(c.type===1||!c.type?'selected':'')+'>满减券</option><option value="2" '+(c.type===2?'selected':'')+'>折扣券</option><option value="3" '+(c.type===3?'selected':'')+'>无门槛券</option></select></div>';
+  html += '<div class="form-group form-group-half"><label id="cpLabel">优惠金额</label><input type="number" id="cpDiscount" class="form-input" step="0.01" min="0" value="'+(c.discount||c.value||0)+'"></div></div>';
+  html += '<div class="form-row"><div class="form-group form-group-half"><label>最低消费 (元)</label><input type="number" id="cpMin" class="form-input" step="0.01" min="0" value="'+(c.minAmount||0)+'"></div>';
+  html += '<div class="form-group form-group-half"><label>发行量</label><input type="number" id="cpTotal" class="form-input" min="0" value="'+(c.total||0)+'"></div></div>';
+  html += '<div class="form-row"><div class="form-group form-group-half"><label>有效天数</label><input type="number" id="cpDays" class="form-input" min="1" value="'+(c.expireDays||7)+'"></div>';
+  html += '<div class="form-group form-group-half"><label>状态</label><select id="cpStatus" class="form-select"><option value="1" '+(c.status!==0?'selected':'')+'>启用</option><option value="0" '+(c.status===0?'selected':'')+'>停用</option></select></div></div>';
   html += '<input type="hidden" id="cpId" value="'+(c._id||'')+'"></form>';
-  html += '<div class="modal-footer"><button class="btn btn-default" onclick="closeModal()">鍙栨秷</button><button class="btn btn-primary" onclick="saveCoupon()">淇濆瓨</button></div>';
+  html += '<div class="modal-footer"><button class="btn btn-default" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveCoupon()">保存</button></div>';
   document.getElementById('modalBody').innerHTML = html;
 }
 
@@ -1304,19 +1309,19 @@ function saveCoupon() {
     expireDays: parseInt(document.getElementById('cpDays').value)||7,
     status: parseInt(document.getElementById('cpStatus').value)
   };
-  if (!body.name) { showToast('璇疯緭鍏ュ悕绉?,'warning'); return; }
+  if (!body.name) { showToast('请输入名称','warning'); return; }
   var list = read('coupons');
   if (id) { var idx = list.findIndex(function(x){return x._id===id}); if(idx>=0) { body._id = id; body.received = list[idx].received||0; body.used = list[idx].used||0; list[idx] = body; } }
   else { body._id = genId(); body.received = 0; body.used = 0; list.push(body); }
   write('coupons', list);
-  showToast(id ? '鏇存柊鎴愬姛' : '鍒涘缓鎴愬姛', 'success');
+  showToast(id ? '更新成功' : '创建成功', 'success');
   closeModal(); loadCoupons(currentPage.coupons);
 }
 
 function deleteCoupon(id) {
-  if (!confirm('纭畾鍒犻櫎锛?)) return;
+  if (!confirm('确定删除？')) return;
   write('coupons', read('coupons').filter(function(x){return x._id!==id;}));
-  showToast('鍒犻櫎鎴愬姛','success'); loadCoupons(currentPage.coupons);
+  showToast('删除成功','success'); loadCoupons(currentPage.coupons);
 }
 
 // ==================== Banners ====================
@@ -1324,35 +1329,35 @@ function loadBanners() {
   var list = read('banners');
   var tbody = document.getElementById('bannersTbody');
   if (!list.length) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#999;padding:40px;">鏆傛棤杞挱鍥?/td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#999;padding:40px;">暂无轮播图</td></tr>';
     return;
   }
-  var lm = {'':'鏃?,'goods':'鍟嗗搧','category':'鍒嗙被','url':'閾炬帴'};
+  var lm = {'':'无','goods':'商品','category':'分类','url':'链接'};
   var html = '';
   list.forEach(function(b) {
-    var st = b.status===1 ? '<span class="tag tag-success">鏄剧ず</span>' : '<span class="tag tag-gray">闅愯棌</span>';
-    html += '<tr><td>'+(b.image?'<img src="'+escHtml(b.image)+'" class="table-img" onerror="this.style.display=\'none\'">':'鏃犲浘')+'</td>';
+    var st = b.status===1 ? '<span class="tag tag-success">显示</span>' : '<span class="tag tag-gray">隐藏</span>';
+    html += '<tr><td>'+(b.image?'<img src="'+escHtml(b.image)+'" class="table-img" onerror="this.style.display=\'none\'">':'无图')+'</td>';
     html += '<td>'+escHtml(b.title||'')+'</td><td>'+(lm[b.linkType]||'-')+'</td><td>'+escHtml(b.linkValue||'')+'</td><td>'+(b.sort||0)+'</td><td>'+st+'</td>';
-    html += '<td><div class="row-actions"><button class="btn btn-info btn-sm" onclick="showBannerForm(\''+b._id+'\')">缂栬緫</button><button class="btn btn-danger btn-sm" onclick="deleteBanner(\''+b._id+'\')">鍒犻櫎</button></div></td></tr>';
+    html += '<td><div class="row-actions"><button class="btn btn-info btn-sm" onclick="showBannerForm(\''+b._id+'\')">编辑</button><button class="btn btn-danger btn-sm" onclick="deleteBanner(\''+b._id+'\')">删除</button></div></td></tr>';
   });
   tbody.innerHTML = html;
 }
 
 function showBannerForm(bnId) {
-  openModal(bnId ? '缂栬緫杞挱鍥? : '鏂板杞挱鍥?);
+  openModal(bnId ? '编辑轮播图' : '新增轮播图');
   var list = read('banners');
   var b = bnId ? list.find(function(x){return x._id===bnId})||{} : {};
-  var html = '<form id="bnForm"><div class="form-group"><label>鏍囬</label><input type="text" id="bfTitle" class="form-input" value="'+escHtml(b.title||'')+'"></div>';
+  var html = '<form id="bnForm"><div class="form-group"><label>标题</label><input type="text" id="bfTitle" class="form-input" value="'+escHtml(b.title||'')+'"></div>';
   var bImgVal = b.image||'';
-  html += '<div class="form-group"><label>杞挱鍥剧墖</label><div id="bfImgPreview" style="margin-bottom:8px;">' + (bImgVal ? '<img src="'+escHtml(bImgVal)+'" style="width:100%;max-height:180px;object-fit:contain;border-radius:8px;border:1px solid #eee;">' : '<div style="width:100%;height:100px;border:2px dashed #ddd;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#999;">鏈€夋嫨鍥剧墖</div>') + '</div>';
+  html += '<div class="form-group"><label>轮播图片</label><div id="bfImgPreview" style="margin-bottom:8px;">' + (bImgVal ? '<img src="'+escHtml(bImgVal)+'" style="width:100%;max-height:180px;object-fit:contain;border-radius:8px;border:1px solid #eee;">' : '<div style="width:100%;height:100px;border:2px dashed #ddd;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#999;">未选择图片</div>') + '</div>';
   html += '<input type="file" id="bfImageFile" accept="image/*" onchange="previewBannerImage()" style="margin-bottom:8px;">';
-  html += '<input type="text" id="bfImage" class="form-input" value="' + escHtml(bImgVal) + '" placeholder="涔熷彲杈撳叆鍥剧墖URL"></div>';
-  html += '<div class="form-row"><div class="form-group form-group-half"><label>閾炬帴绫诲瀷</label><select id="bfLinkType" class="form-select"><option value="">鏃?/option><option value="goods" '+(b.linkType==='goods'?'selected':'')+'>鍟嗗搧</option><option value="category" '+(b.linkType==='category'?'selected':'')+'>鍒嗙被</option><option value="url" '+(b.linkType==='url'?'selected':'')+'>閾炬帴</option></select></div>';
-  html += '<div class="form-group form-group-half"><label>閾炬帴鍊?/label><input type="text" id="bfLinkVal" class="form-input" value="'+escHtml(b.linkValue||'')+'"></div></div>';
-  html += '<div class="form-row"><div class="form-group form-group-half"><label>鎺掑簭</label><input type="number" id="bfSort" class="form-input" min="0" value="'+(b.sort||0)+'"></div>';
-  html += '<div class="form-group form-group-half"><label>鐘舵€?/label><select id="bfStatus" class="form-select"><option value="1" '+(b.status!==0?'selected':'')+'>鏄剧ず</option><option value="0" '+(b.status===0?'selected':'')+'>闅愯棌</option></select></div></div>';
+  html += '<input type="text" id="bfImage" class="form-input" value="' + escHtml(bImgVal) + '" placeholder="也可输入图片URL"></div>';
+  html += '<div class="form-row"><div class="form-group form-group-half"><label>链接类型</label><select id="bfLinkType" class="form-select"><option value="">无</option><option value="goods" '+(b.linkType==='goods'?'selected':'')+'>商品</option><option value="category" '+(b.linkType==='category'?'selected':'')+'>分类</option><option value="url" '+(b.linkType==='url'?'selected':'')+'>链接</option></select></div>';
+  html += '<div class="form-group form-group-half"><label>链接值</label><input type="text" id="bfLinkVal" class="form-input" value="'+escHtml(b.linkValue||'')+'"></div></div>';
+  html += '<div class="form-row"><div class="form-group form-group-half"><label>排序</label><input type="number" id="bfSort" class="form-input" min="0" value="'+(b.sort||0)+'"></div>';
+  html += '<div class="form-group form-group-half"><label>状态</label><select id="bfStatus" class="form-select"><option value="1" '+(b.status!==0?'selected':'')+'>显示</option><option value="0" '+(b.status===0?'selected':'')+'>隐藏</option></select></div></div>';
   html += '<input type="hidden" id="bfId" value="'+(b._id||'')+'"></form>';
-  html += '<div class="modal-footer"><button class="btn btn-default" onclick="closeModal()">鍙栨秷</button><button class="btn btn-primary" onclick="saveBanner()">淇濆瓨</button></div>';
+  html += '<div class="modal-footer"><button class="btn btn-default" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveBanner()">保存</button></div>';
   document.getElementById('modalBody').innerHTML = html;
 }
 
@@ -1366,25 +1371,25 @@ function saveBanner() {
     sort: parseInt(document.getElementById('bfSort').value)||0,
     status: parseInt(document.getElementById('bfStatus').value)
   };
-  if (!body.image) { showToast('璇峰～鍐欏浘鐗嘦RL','warning'); return; }
+  if (!body.image) { showToast('请填写图片URL','warning'); return; }
   var list = read('banners');
   if (id) { var idx = list.findIndex(function(x){return x._id===id}); if(idx>=0) { body._id = id; list[idx] = body; } }
   else { body._id = genId(); list.push(body); }
   write('banners', list);
-  showToast(id ? '鏇存柊鎴愬姛' : '鍒涘缓鎴愬姛', 'success');
+  showToast(id ? '更新成功' : '创建成功', 'success');
   closeModal(); loadBanners();
 }
 
 function deleteBanner(id) {
-  if (!confirm('纭畾鍒犻櫎锛?)) return;
+  if (!confirm('确定删除？')) return;
   write('banners', read('banners').filter(function(x){return x._id!==id;}));
-  showToast('鍒犻櫎鎴愬姛','success'); loadBanners();
+  showToast('删除成功','success'); loadBanners();
 }
 
 // ==================== Settings ====================
 function loadSettings() {
   var s = read('settings');
-  document.getElementById('setName').value = s.name || '姊ф閲岀儰鍚?;
+  document.getElementById('setName').value = s.name || '梧桐里烤吧';
   document.getElementById('setLogo').value = s.logo || '';
   document.getElementById('setPhone').value = s.phone || '';
   document.getElementById('setAddress').value = s.address || '';
@@ -1412,7 +1417,7 @@ function saveSettings() {
     deliveryRange: parseInt(document.getElementById('setDeliveryRange').value)||0
   };
   write('settings', body);
-  showToast('璁剧疆淇濆瓨鎴愬姛', 'success');
+  showToast('设置保存成功', 'success');
 }
 
 // ==================== Init ====================
@@ -1457,4 +1462,3 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 </body>
 </html>
-
